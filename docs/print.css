@@ -5,7 +5,7 @@
 body { font-family: ManropePrint, sans-serif; background: #fff; padding: 0; margin: 0; width: 100%; font-size: 10pt; line-height: 1.38; }
 main { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
 .sidebar, .work { display: contents; }
-nav, .download, footer, .contact h2, .projects { display: none; }
+nav, .download, footer, .contact h2, .projects, .summary, .approach { display: none; }
 header { grid-template-columns: 102px auto; column-gap: 22px; }
 .identity { padding: 0; }
 h1 { font-size: 26pt; }

@@ -192,6 +192,11 @@ dd, .sidebar p { margin-top: 5px; }
 dl div + div { margin-top: 19px; }
 .detail, .stack { display: none; }
 .publication .icon-arrow { margin-left: 2px; }
+.summary h2 { margin-bottom: 18px; }
+.summary p { line-height: 1.65; text-wrap: pretty; }
+.approach li { font-size: inherit; line-height: 1.55; }
+.approach li + li { margin-top: 11px; }
+.approach strong { white-space: normal; }
 
 .project {
   --width: 168px;
@@ -226,6 +231,7 @@ dl div + div { margin-top: 19px; }
 .links .source:hover { color: var(--green); }
 
 .work section + section { margin-top: 44px; }
+.work .summary + .projects { margin-top: 32px; }
 .job + .job { margin-top: 30px; }
 .job-heading { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; }
 .job-heading a { color: inherit; }
@@ -253,13 +259,17 @@ footer {
   padding-top: 20px;
   border-top: 1px solid var(--rule);
   display: flex;
+  gap: 12px 24px;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   font-size: 14px;
   font-weight: 650;
   color: var(--muted);
 }
-footer a { display: flex; align-items: center; gap: 6px; }
+footer p { display: flex; align-items: baseline; gap: 4px 0; flex-wrap: wrap; }
+footer p a::before { content: '·'; margin-inline: 8px; color: var(--muted); }
+footer .back { display: flex; align-items: center; gap: 6px; }
 
 @media screen and (max-width: 1010px) {
   :root { --aside: 233px; --gap: 36px; }
@@ -289,13 +299,17 @@ footer a { display: flex; align-items: center; gap: 6px; }
   .intro { grid-column: 1 / -1; margin: 22px 0 18px; }
   .download { grid-column: 1 / -1; }
   .sidebar { font-size: 15px; }
-  section + section, .work section + section { margin-top: 0; }
+  section + section, .work section + section, .work .summary + .projects { margin-top: 0; }
   address { grid-template-columns: 1fr 1fr; gap: 14px 10px; }
-  .projects { order: 1; }
-  .skills { order: 2; }
-  .experience { order: 3; }
-  .education { order: 4; }
-  .publication { order: 5; }
+  .summary { order: 1; }
+  .projects { order: 2; }
+  .approach { order: 3; }
+  .skills { order: 4; }
+  .experience { order: 5; }
+  .education { order: 6; }
+  .publication { order: 7; }
+  footer p { flex-direction: column; }
+  footer p a::before { content: none; }
   dl { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   dl div + div { margin: 0; }
   .project { --width: 155px; gap: 0 20px; }

@@ -112,6 +112,11 @@ function render(lang, pdf) {
     </address>
   </section>
 
+  <section class="approach">
+    <h2>${t.approachTitle}</h2>
+    <ul>${t.approach.map(point => `<li>${point}</li>`).join('')}</ul>
+  </section>
+
   <section class="skills">
     <h2>${t.skills}</h2>
     <dl>${skills.map(s => `
@@ -134,6 +139,11 @@ function render(lang, pdf) {
   </section>
   </div>
   <div class="work">
+  <section class="summary">
+    <h2>${t.summaryTitle}</h2>
+    <p>${t.summary}</p>
+  </section>
+
   <section class="projects">
     <h2>${t.projects}</h2>
     ${projects.map(project).join('')}
@@ -144,7 +154,10 @@ function render(lang, pdf) {
   </section>
   </div>
 </main>
-<footer><span>${t.name}</span><a href="#top">${t.top} ${icon('up')}</a></footer>
+<footer>
+  <p>${t.name} · Senior AI Engineer <a href="mailto:${email}">${t.availability}</a></p>
+  <a class="back" href="#top">${t.top} ${icon('up')}</a>
+</footer>
 </body>
 </html>
 `
