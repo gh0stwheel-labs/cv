@@ -173,7 +173,10 @@ address span, address .icon-clock { color: var(--muted); }
 .sidebar h3, dt { font-size: 15.5px; line-height: 1.4; letter-spacing: -.018em; }
 dd, .sidebar p { margin-top: 5px; }
 dl div + div { margin-top: 19px; }
-.detail, .stack { display: none; }
+.detail { display: none; }
+.stack { margin: 10px 0 0 18px; font-size: 14px; color: var(--muted); font-style: italic; }
+.job li strong { white-space: normal; }
+.job li + li { margin-top: 12px; }
 .publication .icon-arrow { margin-left: 2px; }
 .summary h2 { margin-bottom: 18px; }
 .summary p { line-height: 1.65; text-wrap: pretty; }

@@ -121,56 +121,72 @@ export const jobs = [
   {
     company: 'Blask', url: 'https://blask.com/', role: 'Senior AI Engineer', start: '2025-03',
     en: [
-      'Launched an analytics assistant that connects market data with external events. Customers can compare markets and check the sources behind an explanation.',
-      'Built an agentic pipeline to migrate and optimize Paperclip and n8n prototypes. Used it to deploy <strong>several agent services to production</strong>.',
-      'Built a tool for product managers to write test scenarios and inspect agent responses and tool calls. Release checks went from <strong>1–2 days to under 2 hours</strong>.',
+      '<strong>Agentic engineering.</strong> Built an agentic pipeline that takes Paperclip and n8n prototypes to production autonomously, handling database integration, access controls, evals, tracing and monitoring. A team of three engineers previously shipped 1–2 services a month. Now <strong>each nontechnical team member ships 3–4 services a month independently</strong>.',
+      '<strong>Agent security.</strong> Implemented guardrails for autonomous LLM agents, including prompt injection defenses, granular permissions for MCP tools and databases, tool call validation and runtime isolation. Added security evals to check policy compliance before deployment.',
+      '<strong>LLM evaluation &amp; maintenance.</strong> Built a self-service platform for writing test scenarios and inspecting agent responses, tool calls and traces. Mandatory eval gates block releases when prompt changes introduce regressions. <strong>Analysts took over all agent maintenance</strong>, and release validation time fell <strong>from 1–2 days to under 2 hours</strong>.',
+      '<strong>AI analytics.</strong> Designed and launched a market analytics assistant that connects proprietary data with external events. Customers can investigate market movements, compare markets and verify the model’s conclusions against original sources directly in the product.',
     ],
     ru: [
-      'Создал ИИ-ассистента для аналитики. Он сопоставляет рыночные данные с внешними событиями, позволяет сравнивать рынки и проверять источники.',
-      'Собрал agentic pipeline для переноса и оптимизации прототипов из Paperclip и n8n. С его помощью вывел в прод <strong>несколько агентных сервисов</strong>.',
-      'Сделал инструмент, в котором продакт-менеджеры сами пишут сценарии и проверяют ответы агентов и вызовы инструментов. Проверка релиза занимала <strong>1–2 дня</strong>, теперь на неё уходит <strong>меньше двух часов</strong>.',
+      '<strong>Agentic engineering.</strong> Разработал agentic pipeline, который автономно доводит прототипы из Paperclip и n8n до production, включая интеграцию с БД, настройку доступов, evals, трейсинг и мониторинг. Раньше команда из трёх инженеров выпускала 1–2 сервиса в месяц. Теперь <strong>каждый нетехнический специалист самостоятельно выпускает 3–4 сервиса в месяц</strong>.',
+      '<strong>Agent security.</strong> Реализовал security guardrails для автономных LLM-агентов, включая защиту от prompt injection, разграничение доступа к MCP-инструментам и БД, валидацию tool calls и изоляцию среды исполнения. Внедрил security evals для проверки соблюдения политик безопасности перед выпуском агентов в production.',
+      '<strong>LLM evaluation &amp; maintenance.</strong> Разработал self-service платформу для оценки качества LLM-агентов с возможностью создавать тестовые сценарии, анализировать ответы, tool calls и трейсы. Внедрил обязательные eval-gates для каждого изменения промптов, блокирующие релиз при обнаружении регрессий. Это позволило <strong>полностью передать сопровождение агентов аналитикам</strong> и сократить время валидации релизов <strong>с 1–2 дней до менее чем двух часов</strong>.',
+      '<strong>AI analytics.</strong> Спроектировал и запустил AI-ассистента для рыночной аналитики, объединив внутренние данные платформы с информацией о внешних событиях. Пользователи получили возможность исследовать причины рыночных изменений, сравнивать рынки и проверять выводы модели по первоисточникам прямо внутри продукта.',
     ],
     stack: 'Python, LangGraph, FastAPI, MCP, Langfuse, ClickHouse',
   },
   {
     company: 'Colibrix One', url: 'https://colibrix.one/', role: 'Senior AI Engineer', start: '2023-10', end: '2025-03',
     en: [
-      'Built an agent that turns API documentation into clients, field mappings, validators, error handlers and tests for engineer review. This cut integration time to <strong>3–4 days per payment provider</strong>.',
-      'Deployed a claims assistant on our own infrastructure using Llama 3 70B, fine-tuned 8B models and vLLM. Sensitive payment data stayed inside the company.',
-      'Developed a retrieval assistant that answers questions about payment documentation with citations and produces integration specifications.',
+      '<strong>Agentic software development.</strong> Built an agent that turns payment provider API documentation into clients, field mappings, validators, error handlers and tests for engineers to review. Cut integration time per provider <strong>from about two weeks to 3–4 days</strong>.',
+      '<strong>LLM inference &amp; fine-tuning.</strong> Deployed a self-hosted claims assistant using Llama 3 70B, fine-tuned Llama 3 8B models and vLLM. Automated internal document search and response drafting while keeping sensitive payment data in-house.',
+      '<strong>RAG &amp; knowledge management.</strong> Built a RAG assistant that answers engineers’ questions with citations from provider documentation and generates structured specifications for the integration agent.',
     ],
     ru: [
-      'Разработал агента, который по документации API готовит клиент, сопоставляет поля, пишет валидаторы и тесты для проверки инженером. Подключение платёжного провайдера стало занимать <strong>3–4 дня</strong>.',
-      'Запустил ассистента для разбора претензий на собственной инфраструктуре с Llama 3 70B, дообученными моделями 8B и vLLM. Платёжные данные оставались внутри компании.',
-      'Собрал RAG-ассистента, который отвечает на вопросы по документации со ссылками на источники и готовит спецификации для интеграций.',
+      '<strong>Agentic software development.</strong> Разработал агентную систему, которая на основе API-документации платёжных провайдеров генерирует клиенты, маппинги полей, валидаторы, обработчики ошибок и тесты. Инженерам остаётся провести code review готовой реализации. Сократил время интеграции нового провайдера <strong>примерно с двух недель до 3–4 дней</strong>.',
+      '<strong>LLM inference &amp; fine-tuning.</strong> Развернул в собственной инфраструктуре AI-ассистента для обработки платёжных претензий на базе Llama 3 70B, дообученных моделей Llama 3 8B и vLLM. Автоматизировал поиск по внутренней документации и подготовку ответов на претензии, сохранив чувствительные платёжные данные внутри компании.',
+      '<strong>RAG &amp; knowledge management.</strong> Разработал RAG-ассистента для работы с технической документацией платёжных провайдеров. Система отвечает на вопросы со ссылками на первоисточники и формирует структурированные спецификации для последующей автоматической генерации интеграций.',
     ],
     stack: 'Python, LangGraph, LlamaIndex, vLLM, Hugging Face Transformers, PEFT',
   },
   {
     company: 'Hercules AI', url: 'https://www.hercules.ai/', role: 'Senior AI Engineer', start: '2022-02', end: '2023-10',
     en: [
-      'Combined OCR and language models to extract compensation figures, fund structures and contract terms. Extraction reached <strong>92% accuracy</strong> on internal ground-truth datasets.',
-      'Linked answers to highlighted passages on the original pages and made extraction results reusable across questions.',
+      '<strong>Document intelligence.</strong> Built LLM and OCR pipelines to extract structured data from complex financial and legal documents, including compensation figures, investment fund structures and contract terms. Achieved <strong>92% extraction accuracy</strong> on internal ground-truth datasets.',
+      '<strong>Grounded question answering.</strong> Built a document QA system that links each answer to specific pages and highlights the relevant passages so users can verify the model’s conclusions against the original document.',
+      '<strong>Document memory.</strong> Implemented document memory to store and reuse extraction results across queries, eliminating repeated parsing and inference on previously processed data.',
     ],
     ru: [
-      'Объединил OCR и языковые модели для извлечения данных о выплатах, структуре фондов и условиях договоров. На внутренних размеченных данных <strong>точность составила 92%</strong>.',
-      'Добавил к ответам ссылки на выделенные фрагменты оригинала и возможность повторно использовать результаты обработки документов.',
+      '<strong>Document intelligence.</strong> Разработал LLM/OCR-пайплайны для извлечения структурированных данных из сложных финансовых и юридических документов, включая сведения о выплатах, структуре инвестиционных фондов и условиях договоров. Достиг <strong>92% accuracy</strong> на внутренних размеченных датасетах.',
+      '<strong>Grounded question answering.</strong> Разработал систему Document QA с привязкой ответов к конкретным страницам и автоматической подсветкой релевантных фрагментов оригинала. Пользователи получили возможность проверять выводы модели непосредственно в исходном документе.',
+      '<strong>Document memory.</strong> Реализовал механизм сохранения и повторного использования результатов обработки документов. Это позволило исключить повторный парсинг и инференс при последующих запросах к уже обработанным данным.',
     ],
     stack: 'Python, LangChain, LlamaIndex, FastAPI, PyMuPDF, Qdrant',
   },
   {
     company: 'UnleashingAI', role: 'Senior AI Engineer', start: '2020-11', end: '2022-02',
-    en: ['Combined hybrid search and model adaptation to build a multilingual legal assistant that cites laws, regulations and court decisions.'],
-    ru: ['Разработал многоязычного юридического ассистента с гибридным поиском и адаптацией модели. Он отвечает со ссылками на законы, нормативные акты и судебные решения.'],
+    en: [
+      '<strong>Multilingual legal AI.</strong> Developed a multilingual legal research assistant combining hybrid retrieval with domain-specific language model adaptation. It answers legal questions and cites the relevant legislation, regulations and court decisions.',
+    ],
+    ru: [
+      '<strong>Multilingual legal AI.</strong> Разработал мультиязычного ассистента для юридических исследований, объединив hybrid retrieval и доменную адаптацию языковых моделей. Система отвечает на юридические вопросы с опорой на законодательство, нормативные акты и судебную практику, предоставляя ссылки на первоисточники.',
+    ],
   },
   {
     company: 'Aitu-Dala', url: 'https://aitudala.kz/', role: 'ML / NLP Engineer', start: '2019-10', end: '2020-11',
-    en: ['Built a moderation system for AI News that detects spam, toxicity and policy violations, then sends high-risk comments to human reviewers.'],
-    ru: ['Сделал систему модерации для AI News. Она выявляла спам, токсичные комментарии и нарушения правил, а спорные случаи передавала модераторам.'],
+    en: [
+      '<strong>Content moderation.</strong> Built an NLP pipeline for comment moderation at AI News. It detects toxicity, spam and policy violations and routes high-risk comments to human moderators for review.',
+    ],
+    ru: [
+      '<strong>Content moderation.</strong> Разработал NLP-пайплайн для автоматической модерации комментариев на новостной платформе AI News. Реализовал классификацию токсичности, спама и нарушений правил платформы с передачей потенциально опасных комментариев модераторам через human-in-the-loop workflow.',
+    ],
   },
   {
     company: 'MTS AI', url: 'https://mts.ai/en/home/', role: 'NLP Engineer', start: '2017-08', end: '2019-10',
-    en: ['Developed parts of a medical chatbot that collected symptoms, suggested a specialist and prepared a summary for the doctor before each appointment.'],
-    ru: ['Разрабатывал модули медицинского чат-бота. Он собирал симптомы, помогал выбрать специалиста и готовил для врача сводку перед приёмом.'],
+    en: [
+      '<strong>Conversational AI.</strong> Developed NLP components for a medical chatbot that collected patients’ symptoms, recommended the appropriate specialist and prepared structured summaries for physicians before appointments.',
+    ],
+    ru: [
+      '<strong>Conversational AI.</strong> Разрабатывал NLP-компоненты медицинского чат-бота для предварительного сбора симптомов, определения профильного специалиста и формирования структурированной сводки для врача перед приёмом.',
+    ],
   },
 ]

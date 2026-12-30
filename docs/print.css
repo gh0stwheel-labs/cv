@@ -28,10 +28,11 @@ h3, .sidebar h3 { font-size: 12pt; }
 .job, .publication, .education { break-inside: avoid; }
 .job + .job { margin-top: 22px; }
 .job:nth-of-type(3) { break-before: page; margin-top: 0; padding-top: 4px; }
+.job:nth-of-type(n+3) li { line-height: 1.5; }
 .dates { font-size: 9pt; }
 .position { margin-top: 2px; font-size: 10pt; }
-li, .sidebar p { font-size: 11pt; line-height: 1.44; }
-li + li { margin-top: 5px; }
+li, .sidebar p { font-size: 10pt; line-height: 1.32; }
+.job li + li { margin-top: 5px; }
 ul { margin-top: 5px; }
 .stack { display: block; color: var(--muted); font-size: 9pt; margin: 6px 0 0 18px; }
 .skills { order: 1; }
