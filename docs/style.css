@@ -7,14 +7,13 @@
 }
 
 :root {
-  --paper: #fcfbfa;
-  --ink: #201b1d;
-  --body: #484144;
-  --muted: #655c60;
-  --accent: #860c2a;
-  --accent-deep: #430615;
-  --tint: #f3e9eb;
-  --rule: #e4dcde;
+  --paper: #fcfcfa;
+  --ink: #171e1d;
+  --body: #3e4948;
+  --muted: #596563;
+  --accent: #006f57;
+  --accent-deep: #004d3d;
+  --rule: #dce2df;
   --aside: 248px;
   --gap: clamp(40px, 5.4vw, 72px);
   --columns: var(--aside) minmax(0, 1fr);
@@ -41,8 +40,8 @@ a {
   transition: color .2s, background .2s;
 }
 a:hover { text-decoration: underline; }
-a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; border-radius: 3px; }
-::selection { color: var(--accent-deep); background: #f5ced6; }
+a:focus-visible { outline: 3px solid #258974; outline-offset: 5px; border-radius: 3px; }
+::selection { color: #09392e; background: #bce6d6; }
 .icon { width: 1.2em; height: 1.2em; flex: none; vertical-align: -.18em; }
 .icon-arrow { width: 1.06em; height: 1.06em; stroke-width: 2.2; }
 
@@ -68,15 +67,14 @@ header {
   border-radius: 50%;
   overflow: hidden;
   justify-self: center;
-  background: var(--tint);
+  background: #e7edeb;
 }
 .portrait img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 39%;
-  transform: scale(1.54);
-  transform-origin: 48% 48%;
+  object-position: 50% 37.5%;
+  transform: scale(2.5) translateX(6.25%);
 }
 .identity { align-self: start; padding-right: 100px; }
 h1, h3, strong, dt { color: var(--ink); font-weight: 800; }
@@ -112,7 +110,7 @@ h1 {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #9b8b90;
+  background: #8e9a96;
 }
 nav {
   display: flex;
@@ -121,7 +119,7 @@ nav {
   position: absolute;
   right: 0;
   top: 7px;
-  background: var(--tint);
+  background: #edf0ec;
   border-radius: 100px;
 }
 nav a {
@@ -223,7 +221,7 @@ dl div + div { margin-top: 19px; }
   display: block;
   border-radius: 12px;
   overflow: hidden;
-  background: var(--tint);
+  background: #e7edea;
 }
 .art img { width: 100%; height: auto; display: block; transition: transform .45s ease; }
 .project-link:hover .art img { transform: scale(1.055); }
@@ -255,7 +253,7 @@ li::before {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #b56779;
+  background: #6ba799;
 }
 li + li { margin-top: 6px; }
 .job li:only-child { padding: 0; }

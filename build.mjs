@@ -83,7 +83,7 @@ function render(lang, pdf) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title}</title>
   <meta name="description" content="${t.intro}">
-  <meta name="theme-color" content="#fcfbfa">
+  <meta name="theme-color" content="#fcfcfa">
   <link rel="icon" type="image/svg+xml" href="${asset('assets/icon.svg')}">
   <link rel="canonical" href="${site}/cv/${ru ? 'ru.html' : ''}">
   <link rel="alternate" hreflang="en" href="${site}/cv/">
@@ -104,7 +104,7 @@ function render(lang, pdf) {
 <body id="top">
 <main>
   <header>
-    <div class="portrait"><img src="${asset('assets/nikita-baranov.jpg')}" width="853" height="1280" alt="${t.name}" fetchpriority="high"></div>
+    <div class="portrait"><img src="${asset('assets/nikita-baranov.jpg')}" width="960" height="1280" alt="${t.name}" fetchpriority="high"></div>
     <div class="identity">
       <h1>${t.name}</h1>
       <p class="role">Senior AI Engineer <span>${t.years}</span></p>
