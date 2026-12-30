@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210">
+  <defs>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop stop-color="#0b183b"/><stop offset=".45" stop-color="#3a619a"/>
+      <stop offset=".71" stop-color="#ffaf87"/><stop offset="1" stop-color="#465a91"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#f5a278"/><stop offset=".22" stop-color="#647eaf"/><stop offset="1" stop-color="#1b3359"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffd389" stop-opacity=".45"/><stop offset="1" stop-color="#ffccb6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" stitchTiles="stitch"/></filter>
+    <path id="star" d="M0-5 1-1 5 0 1 1 0 5-1 1-5 0-1-1Z"/>
+    <path id="pine" d="m0 0-4 13 2-1-5 11 3-2-6 13 4-2-6 12 10-1v6h4v-6l10 1-6-12 4 2-6-13 3 2-5-11 2 1Z"/>
+  </defs>
+  <path fill="url(#night)" d="M0 0h320v210H0z"/>
+  <circle fill="url(#glow)" cx="196" cy="64" r="75"/>
+  <path fill="#ffdf9a" d="M207 33a32 32 0 1 0 20 45 27 27 0 0 1-20-45Z"/>
+  <g fill="#fff4db">
+    <use href="#star" x="75" y="38"/><use href="#star" x="224" y="41"/><use href="#star" x="143" y="81"/>
+    <path fill="none" stroke="#fff2d0" stroke-width="2.7" stroke-linecap="round" stroke-dasharray=".2 18 1 31 .3 27" d="m13 28 85-12 43 6 122-11 47 29M32 67l85-20 57-18m62 42 71-23M87 89l52-33m-130-9 35 4"/>
+    <path d="M113 46 155 20l-40 27Z" opacity=".8"/>
+  </g>
+  <path fill="#f8b795" opacity=".55" d="m20 98 64-4 25 3 40 1-83 2zm194-9 70-6 35 3v3zm-97 21 45-3 57 2-36 2z"/>
+  <path fill="#50638c" d="M0 82 52 105 76 96 122 125 146 119 184 135 228 112 237 115 286 86 320 77V155H0Z"/>
+  <path fill="#233d69" d="M0 80 45 94 67 111 105 126 132 130 173 147H0zM320 80l-37 18-9 11-14 2-29 16-12 2-36 16h137z"/>
+  <path fill="url(#lake)" d="M0 145h320v65H0z"/>
+  <path fill="#ffd999" d="M159 146h66l-36 3zm12 7 41-1-18 3zm14 5h23l-5 2zm-6 7 34-2-11 3zm11 6 16-2-4 3zm-21 6 28-1-6 2zm21 6h9l-4 2z"/>
+  <path stroke="#b9c6e5" stroke-width="1.5" opacity=".7" d="M101 155h29m16 3h21m-49 11h28m-18 8h32m59-16h36m-66 29h33m-42 7h8"/>
+  <path fill="#14264a" d="M0 108h23v6h11v-14h19v15h10v-8h13v18h12v-9h9v15h13v-5h7v12h10v-5h15v9h16v4l-46 3 19 3-89 12H0Zm320 12h-32v-5h-9v16h-13v-5h-12v11h-16v5h-13v4l95 10Z"/>
+  <path stroke="#ffcb77" stroke-width="3.5" stroke-dasharray="4 5 2 4 4 9" d="M21 137h93m-64-7h30m-41-15h9m-9 6h9m21-6h3m-3 7h3m22 5h2m20 16h29m93-1h55m-34-9h6"/>
+  <g fill="#09182e">
+    <path d="M0 118q47 12 77 48l53 10-21 5 64 29H0Zm320 18-44 12-25 16-35 6 33 6-33 11-19 23h123Z"/>
+    <use href="#pine" transform="translate(6 48) scale(2.5)"/><use href="#pine" transform="translate(31 85) scale(1.65)"/>
+    <use href="#pine" transform="translate(51 120) scale(1.1)"/><use href="#pine" x="64" y="122"/>
+    <use href="#pine" transform="translate(312 66) scale(2.25)"/><use href="#pine" transform="translate(289 96) scale(1.6)"/>
+    <use href="#pine" x="273" y="117"/><use href="#pine" x="261" y="127"/>
+  </g>
+  <path filter="url(#paper)" opacity=".16" d="M0 0h320v210H0z"/>
+</svg>

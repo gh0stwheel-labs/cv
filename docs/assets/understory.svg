@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210">
+  <defs>
+    <linearGradient id="sky" x2="0" y2=".68"><stop stop-color="#89c6bc"/><stop offset=".75" stop-color="#ffefbb"/></linearGradient>
+    <linearGradient id="light" x2=".65" y2="1"><stop stop-color="#fff5bf"/><stop offset="1" stop-color="#84ccba"/></linearGradient>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/></filter>
+    <path id="fir" d="m0 0-4 16 2-1-5 10 3-1-6 11 5-2-7 14 5-2-8 14 13-3v7h4v-7l13 3-8-14 5 2-7-14 5 2-6-11 3 1-5-10 2 1Z"/>
+    <g id="grove">
+      <use href="#fir" transform="translate(0 20) scale(.73)"/><use href="#fir" x="15" y="0"/>
+      <use href="#fir" transform="translate(29 14) scale(.87)"/><use href="#fir" transform="translate(40 29) scale(.55)"/>
+      <use href="#fir" transform="translate(49 5) scale(.95)"/><use href="#fir" transform="translate(63 17) scale(.8)"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h320v210H0z"/>
+  <circle cx="120" cy="75" r="39" fill="#fff9cd"/>
+  <path fill="#fff8d5" opacity=".72" d="m0 40 76 5-76 2zm134 19 63-8 51 1 72-8v12l-73 2zm-96 9 52-3 27 3z"/>
+  <path fill="none" stroke="#1f5c52" stroke-width="2.5" stroke-linecap="round" d="M176 26q6-1 9 4 3-7 10-8m-1 18q4-2 8 2 1-4 6-6m-52 6q4-1 6 2 1-4 5-5"/>
+  <path fill="#96bf92" d="M0 84 42 66l37 25 20-8 31 15 33-11 12-9 13 3 30-19 12 5 45-24 45 12v93H0Z"/>
+  <path fill="#64a288" d="M0 59q42 2 84 43l27 6 41 18 32-24 23-6 17-10 39-9 26-25 31-5v106H0Z"/>
+  <path fill="#367f6a" d="M0 93q50 3 113 36l58 8 17-10q61-40 132-47v130H0Z"/>
+  <g fill="#367f6a" transform="translate(188 107) scale(.42)">
+    <use href="#grove"/><use href="#grove" x="63" y="-32"/><use href="#grove" x="126" y="-50"/><use href="#grove" x="189" y="-85"/><use href="#grove" x="252" y="-109"/>
+  </g>
+  <path fill="url(#light)" d="M157 132c94 1-80 17-23 21 69 4 113 6 72 24l-67 33H63c44-22 200-39 82-46-138-8 85-27 12-32"/>
+  <g fill="#135949">
+    <path d="M0 101q95 24 122 46l-42 14 32 16-89 33H0Zm320 27-72 5-59 16 84 21-115 40h162Z"/>
+    <use href="#grove" transform="translate(-7 52) scale(1.23)"/><use href="#grove" transform="translate(74 110) scale(.61)"/>
+    <use href="#grove" transform="translate(209 114) scale(.5)"/><use href="#grove" transform="translate(242 75) scale(1.2)"/>
+  </g>
+  <g fill="#093c36">
+    <path d="M0 138 95 179 36 210H0Zm320-6-117 78h117Z"/>
+    <use href="#fir" transform="translate(17 8) scale(2.9)"/><use href="#fir" transform="translate(51 68) scale(1.9)"/>
+    <use href="#fir" transform="translate(74 107) scale(1.4)"/><use href="#fir" transform="translate(305 17) scale(2.9)"/>
+    <use href="#fir" transform="translate(273 77) scale(2.2)"/><use href="#fir" transform="translate(244 128) scale(1.2)"/>
+  </g>
+  <path filter="url(#paper)" opacity=".19" d="M0 0h320v210H0z"/>
+</svg>
