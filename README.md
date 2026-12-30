@@ -16,4 +16,6 @@ npm run build
 
 The build writes both HTML pages, their sharing images and one English A4 CV to `docs/`. Projects appear on the website only. Review the output and commit it alongside the source changes.
 
+The build adds a version to asset URLs so returning visitors get the matching styles and downloads. Rebuild after changing the CSS as well as the profile text.
+
 Manrope is distributed under the [SIL Open Font License](docs/assets/Manrope-OFL.txt).

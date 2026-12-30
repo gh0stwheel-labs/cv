@@ -1,4 +1,5 @@
-import { writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
+import { readFile, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 import { profile, projects, skills, jobs } from './content.mjs'
 
@@ -7,6 +8,19 @@ const github = 'https://github.com/gh0stwheel-labs'
 const yagodki = 'https://store.steampowered.com/app/4839350/'
 const email = 'nikita.v.baranov@gmail.com'
 const output = new URL('./docs/', import.meta.url)
+
+// A reload can revalidate the HTML while the browser still reuses older CSS.
+// Derive the asset URLs from the sources, including those used for PDF and social previews.
+const revision = createHash('sha256')
+for (const input of [
+  'build.mjs', 'content.mjs', 'preview.css', 'docs/style.css', 'docs/print.css',
+  'docs/assets/icon.svg', 'docs/assets/nikita-baranov.jpg',
+  ...projects.map(project => `docs/assets/${project.repo}.svg`),
+]) {
+  revision.update(await readFile(new URL(input, import.meta.url)))
+}
+const version = revision.digest('hex')
+const asset = path => `${path}?v=${version}`
 
 const paths = {
   gamepad: 'M7.5 5.5h9c3 0 4 2.5 4.7 6l.8 4.2c.6 3.5-2 4.6-4.1 2.6l-2.8-3h-6.2l-2.8 3C4 20.3 1.4 19.2 2 15.7l.8-4.2c.7-3.5 1.7-6 4.7-6ZM6 10.5h4M8 8.5v4m7-1h.1M18 9.5h.1',
@@ -51,7 +65,7 @@ function render(lang, pdf) {
     return `
     <article class="project">
       <a class="project-link" href="${demo}" aria-label="${item.name} · ${t.demo}">
-        <span class="art"><img src="assets/${item.repo}.svg" alt="" width="320" height="210"></span>
+        <span class="art"><img src="${asset(`assets/${item.repo}.svg`)}" alt="" width="320" height="210"></span>
         <h3>${item.name}</h3>
       </a>
       <p>${item[lang]}</p>
@@ -70,27 +84,27 @@ function render(lang, pdf) {
   <title>${title}</title>
   <meta name="description" content="${t.intro}">
   <meta name="theme-color" content="#fcfbfa">
-  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="icon" type="image/svg+xml" href="${asset('assets/icon.svg')}">
   <link rel="canonical" href="${site}/cv/${ru ? 'ru.html' : ''}">
   <link rel="alternate" hreflang="en" href="${site}/cv/">
   <link rel="alternate" hreflang="ru" href="${site}/cv/ru.html">
-  ${pdf ? `<link rel="alternate" type="application/pdf" href="${pdf}">` : ''}
+  ${pdf ? `<link rel="alternate" type="application/pdf" href="${asset(pdf)}">` : ''}
   <meta property="og:type" content="profile">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${t.intro}">
   <meta property="og:url" content="${site}/cv/${ru ? 'ru.html' : ''}">
-  <meta property="og:image" content="${site}/cv/assets/preview-${lang}.png">
+  <meta property="og:image" content="${site}/cv/${asset(`assets/preview-${lang}.png`)}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="print.css" media="print">
+  <link rel="stylesheet" href="${asset('style.css')}">
+  <link rel="stylesheet" href="${asset('print.css')}" media="print">
 </head>
 <body id="top">
 <main>
   <header>
-    <div class="portrait"><img src="assets/nikita-baranov.jpg" width="853" height="1280" alt="${t.name}" fetchpriority="high"></div>
+    <div class="portrait"><img src="${asset('assets/nikita-baranov.jpg')}" width="853" height="1280" alt="${t.name}" fetchpriority="high"></div>
     <div class="identity">
       <h1>${t.name}</h1>
       <p class="role">Senior AI Engineer <span>${t.years}</span></p>
@@ -100,7 +114,7 @@ function render(lang, pdf) {
       <a href="ru.html" hreflang="ru" lang="ru" aria-label="Русский"${ru ? ' aria-current="page"' : ''}>RU</a>
     </nav>
     <p class="intro">${t.intro}</p>
-    ${pdf ? `<a class="download" href="${pdf}" download>${icon('download')} ${t.download}</a>` : ''}
+    ${pdf ? `<a class="download" href="${asset(pdf)}" download>${icon('download')} ${t.download}</a>` : ''}
   </header>
 
   <div class="sidebar">
