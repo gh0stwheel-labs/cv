@@ -4,10 +4,12 @@ import { profile, projects, skills, jobs } from './content.mjs'
 
 const site = 'https://gh0stwheel-labs.github.io'
 const github = 'https://github.com/gh0stwheel-labs'
+const yagodki = 'https://store.steampowered.com/app/4839350/'
 const email = 'nikita.v.baranov@gmail.com'
 const output = new URL('./docs/', import.meta.url)
 
 const paths = {
+  gamepad: 'M7.5 5.5h9c3 0 4 2.5 4.7 6l.8 4.2c.6 3.5-2 4.6-4.1 2.6l-2.8-3h-6.2l-2.8 3C4 20.3 1.4 19.2 2 15.7l.8-4.2c.7-3.5 1.7-6 4.7-6ZM6 10.5h4M8 8.5v4m7-1h.1M18 9.5h.1',
   download: 'M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4',
   arrow: 'M5 19 19 5M6.5 5H19v12.5',
   up: 'M12 21V4M5 11l7-7 7 7',
@@ -67,7 +69,7 @@ function render(lang, pdf) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title}</title>
   <meta name="description" content="${t.intro}">
-  <meta name="theme-color" content="#fcfcfa">
+  <meta name="theme-color" content="#fcfbfa">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="canonical" href="${site}/cv/${ru ? 'ru.html' : ''}">
   <link rel="alternate" hreflang="en" href="${site}/cv/">
@@ -142,6 +144,7 @@ function render(lang, pdf) {
   <section class="summary">
     <h2>${t.summaryTitle}</h2>
     <p>${t.summary}</p>
+    <p class="hobby">${icon('gamepad')}<span>${t.hobby} <a href="${yagodki}">${t.gameLink} ${icon('arrow')}</a></span></p>
   </section>
 
   <section class="projects">

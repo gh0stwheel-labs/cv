@@ -7,12 +7,14 @@
 }
 
 :root {
-  --paper: #fcfcfa;
-  --ink: #171e1d;
-  --body: #3e4948;
-  --muted: #596563;
-  --green: #006f57;
-  --rule: #dce2df;
+  --paper: #fcfbfa;
+  --ink: #201b1d;
+  --body: #484144;
+  --muted: #655c60;
+  --accent: #860c2a;
+  --accent-deep: #430615;
+  --tint: #f3e9eb;
+  --rule: #e4dcde;
   --aside: 248px;
   --gap: clamp(40px, 5.4vw, 72px);
   --columns: var(--aside) minmax(0, 1fr);
@@ -33,14 +35,14 @@ body {
 }
 a {
   text-decoration: none;
-  color: var(--green);
+  color: var(--accent);
   text-underline-offset: .22em;
   text-decoration-thickness: 1px;
   transition: color .2s, background .2s;
 }
 a:hover { text-decoration: underline; }
-a:focus-visible { outline: 3px solid #258974; outline-offset: 5px; border-radius: 3px; }
-::selection { color: #09392e; background: #bce6d6; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; border-radius: 3px; }
+::selection { color: var(--accent-deep); background: #f5ced6; }
 .icon { width: 1.2em; height: 1.2em; flex: none; vertical-align: -.18em; }
 .icon-arrow { width: 1.06em; height: 1.06em; stroke-width: 2.2; }
 
@@ -66,7 +68,7 @@ header {
   border-radius: 50%;
   overflow: hidden;
   justify-self: center;
-  background: #e7edeb;
+  background: var(--tint);
 }
 .portrait img {
   width: 100%;
@@ -93,7 +95,7 @@ h1 {
   font-weight: 760;
   letter-spacing: -.035em;
   line-height: 1.4;
-  color: var(--green);
+  color: var(--accent);
 }
 .role span {
   display: inline-flex;
@@ -110,7 +112,7 @@ h1 {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #8e9a96;
+  background: #9b8b90;
 }
 nav {
   display: flex;
@@ -119,7 +121,7 @@ nav {
   position: absolute;
   right: 0;
   top: 7px;
-  background: #edf0ec;
+  background: var(--tint);
   border-radius: 100px;
 }
 nav a {
@@ -132,8 +134,8 @@ nav a {
   font-weight: 800;
   letter-spacing: .03em;
 }
-nav a:hover { color: var(--green); text-decoration: none; }
-nav [aria-current], nav [aria-current]:hover { background: var(--green); color: white; }
+nav a:hover { color: var(--accent); text-decoration: none; }
+nav [aria-current], nav [aria-current]:hover { background: var(--accent); color: white; }
 .intro {
   font-size: 17px;
   line-height: 1.6;
@@ -149,7 +151,7 @@ nav [aria-current], nav [aria-current]:hover { background: var(--green); color: 
   justify-self: start;
   align-items: center;
   gap: 9px;
-  background: var(--green);
+  background: var(--accent);
   color: #fff;
   padding: 11px 20px;
   font-weight: 750;
@@ -157,7 +159,7 @@ nav [aria-current], nav [aria-current]:hover { background: var(--green); color: 
   line-height: 1.5;
   border-radius: 100px;
 }
-.download:hover { text-decoration: none; background: #004d3d; }
+.download:hover { text-decoration: none; background: var(--accent-deep); }
 .download .icon { stroke-width: 2.1; }
 
 section + section { margin-top: 38px; }
@@ -171,7 +173,7 @@ h2 {
   font-weight: 800;
   letter-spacing: .145em;
   text-transform: uppercase;
-  color: var(--green);
+  color: var(--accent);
 }
 h2::after { content: ''; height: 1px; flex: 1; background: var(--rule); }
 h3 { font-size: 22px; line-height: 1.22; letter-spacing: -.038em; }
@@ -185,7 +187,7 @@ address a, address span {
   letter-spacing: -.019em;
   width: fit-content;
 }
-address .icon { height: 18px; width: 18px; color: var(--green); }
+address .icon { height: 18px; width: 18px; color: var(--accent); }
 address span, address .icon-clock { color: var(--muted); }
 .sidebar h3, dt { font-size: 15.5px; line-height: 1.4; letter-spacing: -.018em; }
 dd, .sidebar p { margin-top: 5px; }
@@ -194,6 +196,10 @@ dl div + div { margin-top: 19px; }
 .publication .icon-arrow { margin-left: 2px; }
 .summary h2 { margin-bottom: 18px; }
 .summary p { line-height: 1.65; text-wrap: pretty; }
+.summary strong { white-space: normal; }
+.hobby { display: flex; gap: 9px; align-items: baseline; margin-top: 12px; font-size: 15px; }
+.icon-gamepad { color: var(--accent); width: 20px; height: 20px; align-self: start; margin-top: 2px; }
+.hobby a { white-space: nowrap; font-weight: 730; }
 .approach li { font-size: inherit; line-height: 1.55; }
 .approach li + li { margin-top: 11px; }
 .approach strong { white-space: normal; }
@@ -217,28 +223,28 @@ dl div + div { margin-top: 19px; }
   display: block;
   border-radius: 12px;
   overflow: hidden;
-  background: #e7edea;
+  background: var(--tint);
 }
 .art img { width: 100%; height: auto; display: block; transition: transform .45s ease; }
 .project-link:hover .art img { transform: scale(1.055); }
-.project-link:hover h3 { color: var(--green); }
-.project-link:focus-visible h3 { outline: 3px solid var(--green); outline-offset: 4px; }
+.project-link:hover h3 { color: var(--accent); }
+.project-link:focus-visible h3 { outline: 3px solid var(--accent); outline-offset: 4px; }
 .project p { margin: 6px 0 10px; font-size: 15.5px; line-height: 1.52; letter-spacing: -.008em; text-wrap: pretty; }
 .links, .links a { display: flex; align-items: center; }
 .links { gap: 22px; font-size: 14px; font-weight: 750; }
 .links a { gap: 4px; }
 .links .source { gap: 7px; color: var(--body); }
-.links .source:hover { color: var(--green); }
+.links .source:hover { color: var(--accent); }
 
 .work section + section { margin-top: 44px; }
 .work .summary + .projects { margin-top: 32px; }
 .job + .job { margin-top: 30px; }
 .job-heading { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; }
 .job-heading a { color: inherit; }
-.job-heading a:hover { color: var(--green); }
-.job-heading .icon-arrow { width: .72em; height: .72em; color: var(--green); vertical-align: .01em; }
+.job-heading a:hover { color: var(--accent); }
+.job-heading .icon-arrow { width: .72em; height: .72em; color: var(--accent); vertical-align: .01em; }
 .dates { font-size: 13.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-.position { font-size: 15px; margin-top: 4px; font-weight: 700; color: var(--green); }
+.position { font-size: 15px; margin-top: 4px; font-weight: 700; color: var(--accent); }
 ul { list-style: none; padding-left: 0; margin-top: 9px; }
 li { position: relative; padding-left: 18px; font-size: 15.5px; text-wrap: pretty; }
 li::before {
@@ -249,7 +255,7 @@ li::before {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #6ba799;
+  background: #b56779;
 }
 li + li { margin-top: 6px; }
 .job li:only-child { padding: 0; }
