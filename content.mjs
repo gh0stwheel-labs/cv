@@ -3,7 +3,7 @@ export const profile = {
     name: 'Nikita Baranov',
     headline: 'AI Engineer — full-stack + LLM agents, end to end',
     intro: 'I build search engines, RAG systems, document processing tools and conversational AI from scratch.',
-    delivery: 'I help teams identify which workflows are worth automating with LLMs and take projects from proof of concept through deployment and ongoing support.',
+    delivery: 'I help teams identify which workflows are worth automating with LLMs and take projects from proof of concept through deployment and maintenance.',
     download: 'Download CV',
     language: 'Language',
     timezone: 'Central European Time',
