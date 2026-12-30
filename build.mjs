@@ -5,7 +5,7 @@ import { profile, projects, skills, jobs } from './content.mjs'
 
 const site = 'https://gh0stwheel-labs.github.io'
 const github = 'https://github.com/gh0stwheel-labs'
-const yagodki = 'https://store.steampowered.com/app/4839350/'
+const game = 'https://store.steampowered.com/app/4839350/'
 const email = 'nikita.v.baranov@gmail.com'
 const output = new URL('./docs/', import.meta.url)
 
@@ -159,7 +159,8 @@ function render(lang, pdf) {
   <section class="summary">
     <h2>${t.summaryTitle}</h2>
     <p>${t.background}. ${t.summary}</p>
-    <p class="hobby">${icon('gamepad')}<span>${t.hobby} <a href="${yagodki}">${t.gameLink} ${icon('arrow')}</a></span></p>
+    <p class="focus">${t.focus}</p>
+    <p class="hobby">${icon('gamepad')}<strong>${t.hobby} <a href="${game}">${t.gameLink}</a></strong></p>
   </section>
 
   <section class="projects">

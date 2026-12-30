@@ -177,10 +177,11 @@ dl div + div { margin-top: 19px; }
 .publication .icon-arrow { margin-left: 2px; }
 .summary h2 { margin-bottom: 18px; }
 .summary p { line-height: 1.65; text-wrap: pretty; }
+.summary p + p { margin-top: 12px; }
 .summary strong { white-space: normal; }
-.hobby { display: flex; gap: 9px; align-items: baseline; margin-top: 12px; font-size: 15px; }
+.hobby { display: flex; gap: 9px; align-items: center; font-size: 15px; }
 .icon-gamepad { color: var(--accent); width: 20px; height: 20px; align-self: start; margin-top: 2px; }
-.hobby a { white-space: nowrap; font-weight: 730; }
+.hobby a { text-decoration: underline; }
 .approach li { font-size: inherit; line-height: 1.55; }
 .approach li + li { margin-top: 11px; }
 .approach strong { white-space: normal; }

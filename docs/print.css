@@ -5,7 +5,7 @@
 body { font-family: ManropePrint, sans-serif; background: #fff; padding: 0; margin: 0; width: 100%; font-size: 10pt; line-height: 1.38; }
 main { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
 .sidebar, .work { display: contents; }
-nav, .download, footer, .contact h2, .projects, .summary, .approach { display: none; }
+nav, .download, footer, .contact h2, .projects, .summary > :not(.focus), .approach { display: none; }
 header { grid-template-columns: 102px auto; column-gap: 22px; }
 h1 { padding: 0; font-size: 26pt; }
 .role { display: none; }
@@ -14,6 +14,8 @@ h1 { padding: 0; font-size: 26pt; }
 .portrait { width: 102px; }
 .intro { font-size: 10pt; max-width: none; margin: 8px 0 0; line-height: 1.4; }
 .contact { margin: 13px 0 0; }
+.summary { margin-top: 14px; }
+.summary .focus { margin: 0; line-height: 1.4; }
 address { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; font-size: 9pt; }
 address a, address span { gap: 5px; }
 address .icon { width: 14px; height: 14px; }
