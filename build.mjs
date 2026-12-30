@@ -42,7 +42,7 @@ function icon(name) {
 function render(lang, pdf) {
   const t = profile[lang]
   const ru = lang === 'ru'
-  const title = `${t.name} — Senior AI Engineer`
+  const title = `${t.name} — AI Engineer`
   const months = (ru ? 'янв фев мар апр май июн июл авг сен окт ноя дек' : 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec').split(' ')
   const date = value => {
     if (!value) return t.present
@@ -107,13 +107,14 @@ function render(lang, pdf) {
     <div class="portrait"><img src="${asset('assets/nikita-baranov.jpg')}" width="960" height="1280" alt="${t.name}" fetchpriority="high"></div>
     <div class="identity">
       <h1>${t.name}</h1>
-      <p class="role">Senior AI Engineer <span>${t.years}</span></p>
+      <p class="role">${t.headline}</p>
+      <p class="print-role">${t.background}</p>
     </div>
     <nav aria-label="${t.language}">
       <a href="index.html" hreflang="en" lang="en" aria-label="English"${ru ? '' : ' aria-current="page"'}>EN</a>
       <a href="ru.html" hreflang="ru" lang="ru" aria-label="Русский"${ru ? ' aria-current="page"' : ''}>RU</a>
     </nav>
-    <p class="intro">${t.intro}</p>
+    <p class="intro">${t.intro} <span class="delivery">${t.delivery}</span></p>
     ${pdf ? `<a class="download" href="${asset(pdf)}" download>${icon('download')} ${t.download}</a>` : ''}
   </header>
 
@@ -157,7 +158,7 @@ function render(lang, pdf) {
   <div class="work">
   <section class="summary">
     <h2>${t.summaryTitle}</h2>
-    <p>${t.summary}</p>
+    <p>${t.background}. ${t.summary}</p>
     <p class="hobby">${icon('gamepad')}<span>${t.hobby} <a href="${yagodki}">${t.gameLink} ${icon('arrow')}</a></span></p>
   </section>
 
@@ -172,7 +173,7 @@ function render(lang, pdf) {
   </div>
 </main>
 <footer>
-  <p>${t.name} · Senior AI Engineer <a href="mailto:${email}">${t.availability}</a></p>
+  <p>${t.name} · AI Engineer <a href="mailto:${email}">${t.availability}</a></p>
   <a class="back" href="#top">${t.top} ${icon('up')}</a>
 </footer>
 </body>

@@ -7,10 +7,10 @@ main { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
 .sidebar, .work { display: contents; }
 nav, .download, footer, .contact h2, .projects, .summary, .approach { display: none; }
 header { grid-template-columns: 102px auto; column-gap: 22px; }
-.identity { padding: 0; }
-h1 { font-size: 26pt; }
-.role { font-size: 13pt; margin: 3px 0 0; }
-.role span { font-size: 10pt; }
+h1 { padding: 0; font-size: 26pt; }
+.role { display: none; }
+.print-role { display: block; margin-top: 3px; color: var(--muted); }
+.print-role strong { color: var(--accent); font-size: 13pt; }
 .portrait { width: 102px; }
 .intro { font-size: 10pt; max-width: none; margin: 8px 0 0; line-height: 1.4; }
 .contact { margin: 13px 0 0; }
