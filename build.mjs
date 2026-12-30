@@ -72,7 +72,7 @@ function render(lang, pdf) {
   <link rel="canonical" href="${site}/cv/${ru ? 'ru.html' : ''}">
   <link rel="alternate" hreflang="en" href="${site}/cv/">
   <link rel="alternate" hreflang="ru" href="${site}/cv/ru.html">
-  <link rel="alternate" type="application/pdf" href="${pdf}">
+  ${pdf ? `<link rel="alternate" type="application/pdf" href="${pdf}">` : ''}
   <meta property="og:type" content="profile">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${t.intro}">
@@ -98,7 +98,7 @@ function render(lang, pdf) {
       <a href="ru.html" hreflang="ru" lang="ru" aria-label="Русский"${ru ? ' aria-current="page"' : ''}>RU</a>
     </nav>
     <p class="intro">${t.intro}</p>
-    <a class="download" href="${pdf}" download>${icon('download')} ${t.download}</a>
+    ${pdf ? `<a class="download" href="${pdf}" download>${icon('download')} ${t.download}</a>` : ''}
   </header>
 
   <div class="sidebar">
@@ -155,17 +155,19 @@ try {
   for (const lang of Object.keys(profile)) {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 } })
     const file = new URL(lang === 'en' ? 'index.html' : 'ru.html', output)
-    const pdf = `Nikita-Baranov-CV-${lang}.pdf`
+    const pdf = lang === 'en' ? 'Nikita-Baranov-CV-en.pdf' : null
     await writeFile(file, render(lang, pdf).replace(/ +$/gm, ''))
     await page.goto(file.href)
-    await page.emulateMedia({ media: 'print' })
+    if (pdf) await page.emulateMedia({ media: 'print' })
     await page.evaluate(async () => {
       await Promise.all(Array.from(document.images, img => img.decode()))
       await document.fonts.ready
       if ([...document.fonts].some(font => font.status === 'error')) throw new Error('Font failed to load')
     })
-    await page.pdf({ path: new URL(pdf, output).pathname, printBackground: true, preferCSSPageSize: true })
-    await page.emulateMedia({ media: 'screen' })
+    if (pdf) {
+      await page.pdf({ path: new URL(pdf, output).pathname, printBackground: true, preferCSSPageSize: true })
+      await page.emulateMedia({ media: 'screen' })
+    }
     await page.addStyleTag({ path: 'preview.css' })
     await page.evaluate(() => document.fonts.ready)
     await page.screenshot({ path: new URL(`assets/preview-${lang}.png`, output).pathname })

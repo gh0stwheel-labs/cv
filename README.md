@@ -14,6 +14,6 @@ npx playwright install chromium
 npm run build
 ```
 
-The build writes both HTML pages, A4 PDFs and sharing images to `docs/`. Review those files and commit them alongside the source changes.
+The build writes both HTML pages, their sharing images and one English A4 CV to `docs/`. Projects appear on the website only. Review the output and commit it alongside the source changes.
 
 Manrope is distributed under the [SIL Open Font License](docs/assets/Manrope-OFL.txt).

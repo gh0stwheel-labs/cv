@@ -142,6 +142,7 @@ nav [aria-current], nav [aria-current]:hover { background: var(--green); color: 
   max-width: 66ch;
   margin: 16px 0 22px;
 }
+.intro:lang(ru) { margin-bottom: 0; }
 .download {
   display: inline-flex;
   align-self: end;
